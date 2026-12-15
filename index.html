@@ -1392,6 +1392,9 @@
   @media (min-width:901px) and (min-height:640px) {
     html { scroll-snap-type:y mandatory !important; scroll-padding-top:var(--hdr,73px) !important; }
     #about.tw-sec, #work, .mc, .contact { box-sizing:border-box; min-height:calc(100vh - var(--hdr,73px)) !important; margin-top:0 !important; margin-bottom:0 !important; padding-top:20px !important; padding-bottom:20px !important; scroll-snap-align:start !important; scroll-snap-stop:always; display:flex !important; flex-direction:column !important; justify-content:center !important; }
+    /* spare height: 30% above, 70% below, so the content sits centred under the header */
+    #about.tw-sec, #work, .mc { justify-content:flex-start !important; }
+    :is(#about.tw-sec,#work,.mc)::before { content:"" !important; display:block !important; position:static !important; flex:3 0 0 !important; width:0; } :is(#about.tw-sec,#work,.mc)::after { content:"" !important; display:block !important; position:static !important; flex:7 0 0 !important; width:0; }
     .contact > .inner { flex:0 0 auto !important; margin-top:auto !important; margin-bottom:0 !important; }
     .contact > .ct-foot { margin-top:auto; }
     .aa-thread .th-top { height:clamp(96px,14vh,150px) !important; margin-bottom:10px !important; }
@@ -1641,14 +1644,14 @@
   .pc-three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; } .pc-ev { margin-top:0; } .pc-ev .pc-row:first-child { border-top:0; padding-top:0; }
   .ai-refs { display:grid; grid-template-columns:1fr 1fr; gap:18px 22px; } .pc .ai-refs figure > img { aspect-ratio:4/3; object-position:50% 50%; }
   .ai-tools > div { display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:11px 0; border-bottom:1.2px solid rgba(43,43,41,.18); } .ai-tools > div:first-child { padding-top:0; } .ai-tools > div:last-child { border-bottom:0; }
-  .pc .ai-tools dt { font-size:15px; } .pc .ai-tools dd { font-size:16px; line-height:1.4; letter-spacing:0; text-align:right; } .pc-txt .pc-note { font-size:14px; color:#6a685f; }
+  .pc .ai-tools dt { font-size:15px; color:#1f6b6e; } .pc .ai-tools dd { font-size:16px; font-weight:400; line-height:1.4; letter-spacing:0; text-align:right; } .pc-txt .pc-note { font-size:14px; color:#6a685f; }
   .pc .wl-wide figure > img { aspect-ratio:5641/3456; border:1.2px solid rgba(43,43,41,.18); }
   .wl-ads { display:grid; grid-template-columns:864fr 642fr 856fr; gap:18px; } .pc .wl-ads figure > img { width:100%; height:auto; } .pc .wl-ads figure:nth-child(1) > img { aspect-ratio:864/1380; } .pc .wl-ads figure:nth-child(2) > img { aspect-ratio:642/1380; } .pc .wl-ads figure:nth-child(3) > img { aspect-ratio:856/1380; }
   .wl-plan dt { flex:none; }
   /* folder label: what I did, then the context */
   .row .c b { display:block; font-size:15px; font-weight:400; color:#1f6b6e; } .row .c { font-size:13px; line-height:1.55; color:#6a685f; }
   @media (min-width:761px) { #work .row { grid-template-columns:0 minmax(0,1fr) auto 24px !important; align-items:center; } #work .row .c { text-align:right; } }
-  @media (min-width:901px) and (max-height:760px) { #work .list .item .row { padding-top:10px !important; padding-bottom:10px !important; } }
+  @media (min-width:901px) and (max-height:760px) { .mc-tab th, .mc-tab td { padding:6px 0; } .mc-proof { margin-top:10px; } .mc-proof button { width:23vh; } #work .list .item .row { padding-top:10px !important; padding-bottom:10px !important; } }
   .lm-app { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; } .pc .lm-app figure > img { aspect-ratio:460/947; object-fit:contain; background:none; border-radius:0; }
   @media (max-width:900px) { .lm-app { grid-template-columns:1fr 1fr; gap:20px 24px; } }
   /* ---------- closing section: "thank you_" typed out ---------- */
