@@ -1,26 +1,12 @@
 View my portfolio: https://wt003.github.io/weitinglab/
 
-A personal portfolio showcasing my work in content creation, AI-assisted storytelling, promotional videos, and campaign design.
+Portfolio of Wei Ting Tan, a digital marketer focused on content creation and paid promotion.
 
-## Featured Work
+- **My Content**: a 0.5x selfie tip with 559K views on RedNote and Douyin
+- **Proton: e.MAS 5 Launch & Roadshow**: content, KOL and paid ad campaigns
+- **Short-form Video: Proton EV**: scripting, filming and editing
+- **Made with AI: Fashion Film**: concept, prompting and AI video
+- **Valentine's Campaign: Wickedly Welsh**: BSc concept campaign
+- **Business Case: Lime EcoRewards**: MSc concept project
 
-- **Personal Content** — Short-form social media content and performance highlights.
-- **Bullet Time** — An AI-assisted fashion film with character and product references.
-- **Proton EVs** — Three videos introducing EV features, maintenance, and battery range.
-- **e.MAS 5** — A receipt-inspired promotional teaser.
-- **EcoRewards** — A sustainability campaign concept encouraging greener travel.
-- **Share Love, Share Wales** — A Valentine’s Day campaign concept for Wickedly Welsh Chocolate.
-
-## Repository Structure
-
-```text
-assets        Images, video covers, and project visuals
-index.html    Page content and project galleries
-tomato.css    Styling and responsive layouts
-script.js     Interactions, project dialogs, and Vimeo players
-README.md     Project overview
-```
-
-## Contact
-
-Email: twting0304@gmail.com
+`index.html` holds the whole page. Images are in `assets`, `proton`, `ai`, `welsh` and `lime`. Videos play from Vimeo.
