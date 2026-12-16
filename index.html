@@ -594,6 +594,14 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
 .vm .mc-play {width:56px; height:56px; margin:-28px 0 0 -28px;}
 .vm .mc-play svg {width:26px; height:26px;}
 }
+.sw-hint {display:none;}
+@media (max-width:640px) {.sw-hint {display:block; margin:0 0 -8px; text-align:right; font-size:12px; line-height:1; color:#1f6b6e; transition:opacity .3s ease;}
+.sw-hint.off {opacity:0;}
+.sw-hint i {display:inline-block; font-style:normal; animation:sw-nudge 1.6s ease-in-out infinite;}
+}
+@keyframes sw-nudge { 0%,100% { transform:none; } 50% { transform:translateX(4px); } }
+@media (prefers-reduced-motion:reduce) {.sw-hint i {animation:none;}
+}
 </style>
 </head>
 <body>
@@ -745,6 +753,7 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <p class="pc-ig"><a href="https://www.instagram.com/protonemaspenangjuru/" target="_blank" rel="noopener" aria-label="protonemaspenangjuru on Instagram">@protonemaspenangjuru ↗</a></p>
               <ul class="pc-tags" aria-label="What I did"><li>Teaser design</li><li>Ideation</li><li>Filming</li><li>Editing</li><li>Publishing</li></ul>
               <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" src="proton/icon-facebook.svg" alt=""><span>Facebook</span></li><li><img loading="lazy" src="proton/icon-instagram.svg" alt=""><span>Instagram</span></li><li><img loading="lazy" src="proton/icon-tiktok.svg" alt=""><span>TikTok</span></li></ul></div>
+            <p class="sw-hint" aria-hidden="true">swipe <i>→</i></p>
             <div class="pc-vis pc-social">
               <figure><div class="vm"><button type="button" data-vimeo="1235280141" data-title="Proton e.MAS 5 teaser" aria-label="Play Proton e.MAS 5 teaser"><img src="assets/emas-video-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>Pre-launch</b>Animated teaser</figcaption></figure>
               <figure><div class="vm"><button type="button" data-vimeo="1255549442" data-title="Proton e.MAS 5 public reaction" aria-label="Play Proton e.MAS 5 public reaction"><img src="proton/reaction-video.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>Public reaction</b></figcaption></figure>
@@ -757,6 +766,7 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <p>Brought in two local KOLs, with about 116K followers between them, to film at the launch event and share the car with their audience.</p>
               <ul class="pc-tags" aria-label="What I did"><li>KOL sourcing</li><li>Scripting</li></ul>
               <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" src="proton/icon-instagram.svg" alt=""><span>Instagram</span></li></ul></div>
+            <p class="sw-hint" aria-hidden="true">swipe <i>→</i></p>
             <div class="pc-vis pc-kol">
               <figure><div class="vm"><button type="button" data-vimeo="1255549511" data-title="KOL video by _wenjingg" aria-label="Play KOL video by _wenjingg"><img src="proton/kol-video.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>@_wenjingg</b></figcaption><dl class="pc-ad"><div><dt>views</dt><dd>56.1K</dd></div><div><dt>likes</dt><dd>1.6K</dd></div></dl></figure>
               <figure><img src="proton/kol-evonn.jpg" alt="KOL evonn_von next to a Proton e.MAS Juru Auto City banner" loading="lazy"><figcaption><b>@evonn_von</b></figcaption><dl class="pc-ad"><div><dt>views</dt><dd>9,913</dd></div><div><dt>shares</dt><dd>81</dd></div></dl></figure>
@@ -798,6 +808,7 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <p class="pc-ig"><a href="https://www.instagram.com/protonemaspenangjuru/" target="_blank" rel="noopener" aria-label="protonemaspenangjuru on Instagram">@protonemaspenangjuru ↗</a></p>
               <ul class="pc-tags" aria-label="What I did"><li>Ideation</li><li>Scripting</li><li>Filming</li><li>Editing</li></ul>
               <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" src="proton/icon-instagram.svg" alt=""><span>Instagram</span></li><li><img loading="lazy" src="proton/icon-tiktok.svg" alt=""><span>TikTok</span></li></ul></div>
+            <p class="sw-hint" aria-hidden="true">swipe <i>→</i></p>
             <div class="pc-vis pc-three">
               <figure><div class="vm"><button type="button" data-vimeo="1235279971" data-title="EV can't go fast?" aria-label="Play EV can't go fast?"><img src="assets/ev-car-introduction-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>EV can't go fast?</b></figcaption></figure>
               <figure><div class="vm"><button type="button" data-vimeo="1235279950" data-title="EV maintenance" aria-label="Play EV maintenance"><img src="assets/ev-maintenance-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>EV maintenance</b></figcaption></figure>
@@ -831,6 +842,7 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <p>A street collision frozen in slow motion, with close-ups of sunglasses, a coffee cup and a handbag. Made without a camera.</p>
               <ul class="pc-tags" aria-label="What I did"><li>Concept</li><li>Shot direction</li><li>Prompting</li><li>AI video</li></ul>
               <p class="pc-note">Personal concept, not brand work.</p></div>
+            <p class="sw-hint" aria-hidden="true">swipe <i>→</i></p>
             <div class="pc-vis pc-three">
               <figure><div class="vm"><button type="button" data-vimeo="1235278820" data-title="AI fashion film" aria-label="Play the AI fashion film"><img src="ai/film-person.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>The film</b></figcaption></figure>
               <figure><img src="ai/still.jpg" alt="AI-generated still: a cream skirt and black sandals in motion" loading="lazy"><figcaption><b>Film still</b></figcaption></figure>
@@ -965,6 +977,9 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
   addEventListener('load', () => { const q = [...document.querySelectorAll('img[loading="lazy"]')];
     const next = () => { const i = q.shift(); if (!i) return; if (i.complete && i.naturalWidth) return next(); i.addEventListener('load', next, { once:true }); i.addEventListener('error', next, { once:true }); i.loading = 'eager'; };
     for (let k = 0; k < 4; k++) next(); });
+
+  // the swipe hint goes away once its row has been swiped
+  document.querySelectorAll('.sw-hint').forEach(h => { const r = h.nextElementSibling; r.addEventListener('scroll', function f() { if (r.scrollLeft < 24) return; h.classList.add('off'); r.removeEventListener('scroll', f); }, { passive:true }); });
 
   // looping animations only run while their section is on screen
   const idleIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle', !e.isIntersecting)));
