@@ -582,6 +582,18 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
 .vm-wait .mc-play svg {display:none;}
 .vm-wait .mc-play::after {content:""; width:22px; height:22px; border:2.5px solid #cfe9ea; border-top-color:#1f1f1d; border-radius:50%; animation:vm-spin .8s linear infinite;}
 @keyframes vm-spin { to { transform:rotate(360deg); } }
+@media (max-width:900px), (pointer:coarse) {html {scroll-snap-type:none !important;}
+}
+@media (max-width:640px) {.mc-video {max-width:none;}
+.pc-social, .pc-kol, .pc-three {display:flex; align-items:flex-start; gap:14px; margin-left:-16px; margin-right:-16px; padding:0 16px 10px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+.pc-social::-webkit-scrollbar, .pc-kol::-webkit-scrollbar, .pc-three::-webkit-scrollbar {display:none;}
+.pc-social > figure, .pc-kol > figure, .pc-three > figure {flex:0 0 min(84%,300px); min-width:0;}
+.pc .pc-three figcaption {font-size:13px; letter-spacing:0;}
+.pc-eps > div {grid-template-columns:1fr 1fr !important;}
+.pc-vis:has(> figure > .vm-wide) {margin-left:-16px; margin-right:-16px;}
+.vm .mc-play {width:56px; height:56px; margin:-28px 0 0 -28px;}
+.vm .mc-play svg {width:26px; height:26px;}
+}
 </style>
 </head>
 <body>
