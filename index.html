@@ -1413,9 +1413,9 @@
     .th-mid { margin-bottom:16px !important; }
     .th-logos li { width:36px !important; height:36px !important; }
   }
-  @media (max-height:639px) { html { scroll-snap-type:y proximity !important; } }
-  /* phones: each page snaps to its top; pages taller than the screen scroll freely inside */
-  @media (max-width:900px) and (min-height:500px) {
+  
+  /* phones and short windows: each page snaps to its top; pages taller than the screen scroll freely inside */
+  @media (max-width:900px), (max-height:639px) {
     html { scroll-snap-type:y mandatory !important; scroll-padding-top:var(--hdr,60px) !important; }
     #about.tw-sec, .mc, #work { scroll-snap-align:start !important; scroll-snap-stop:normal; box-sizing:border-box; min-height:calc(100svh - var(--hdr,60px)) !important; margin-top:0 !important; margin-bottom:0 !important; padding-top:24px !important; padding-bottom:40px !important; justify-content:flex-start !important; }
   }
