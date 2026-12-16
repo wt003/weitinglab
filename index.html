@@ -550,11 +550,15 @@ html[data-tt="type"] :is(.th-title,.wk-title) i {display:inline-block; transform
 .mc-tab th img, .mc-tab th img.rn {display:none;}
 }
 header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;}
-.reveal {filter:none; transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1);}
-.reveal.in {filter:none;}
+.reveal, .reveal.in {opacity:1; filter:none; transform:none; transition:none;}
+.item.reveal {transition:transform .25s ease; transition-delay:0s !important;}
+.item.reveal:hover {transform:translateY(-4px);}
+.th-line, .wk-line path, .mc-line path {transition-duration:.9s !important; transition-delay:0s !important;}
+.th-bow {transition-duration:.6s !important; transition-delay:.45s !important;}
+.wk-hang {transition:opacity .25s ease .2s;}
 .case {transition:none;}
 .case-in {filter:none; transition:none;}
-.item.open .case-in {animation:case-in .4s ease both;}
+.item.open .case-in {animation:case-in .2s ease both;}
 @keyframes case-in { from { opacity:0; transform:translateY(10px); } }
 .item:not(.open) .case {visibility:hidden;}
 .case::before {filter:none; border-color:#2b2b29;}
@@ -565,13 +569,19 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
 @media (prefers-reduced-motion:reduce) {.item.open .case-in {animation:none;}
 }
 @media (max-width:900px) {.th-line, .wk-line path, .mc-line path, .row::before, .item::before, .vf-c, header .cv-btn::before, .th-button svg circle:first-child {filter:none !important;}
-.reveal {transform:none; transition:opacity .45s ease; transition-delay:0s !important;}
+.item.reveal:hover {transform:none;}
 }
 .case-x {position:fixed; right:max(22px,calc((100vw - 1300px) / 2 - 8px)); bottom:calc(22px + env(safe-area-inset-bottom)); z-index:70; display:grid; place-items:center; width:52px; height:52px; padding:0; border:1.6px solid #2b2b29; border-radius:50%; background:#fdfcf6; color:#1f1f1d; box-shadow:0 2px 10px rgba(31,31,29,.16); cursor:pointer; opacity:0; visibility:hidden; transform:scale(.85); transition:opacity .2s, transform .2s, visibility .2s;}
 .case-x.on {opacity:1; visibility:visible; transform:none;}
 .case-x svg {width:20px; height:20px;}
 .case-x:hover {background:#dcf0f1;}
 .case-x:focus-visible {outline:3px solid #85CED1; outline-offset:3px;}
+.vm, .mc-video {background:#ece9df !important;}
+.vm iframe, .mc-video iframe {position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .2s ease;}
+.vm iframe.vm-on, .mc-video iframe.vm-on {opacity:1; pointer-events:auto;}
+.vm-wait .mc-play svg {display:none;}
+.vm-wait .mc-play::after {content:""; width:22px; height:22px; border:2.5px solid #cfe9ea; border-top-color:#1f1f1d; border-radius:50%; animation:vm-spin .8s linear infinite;}
+@keyframes vm-spin { to { transform:rotate(360deg); } }
 </style>
 </head>
 <body>
@@ -632,7 +642,7 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
     <p class="abt-lead">I'm a digital marketer focused on content creation and paid promotion. I enjoy keeping up with trends, exploring new content formats and collecting interesting ideas for future projects.</p>
     <div class="abt">
       <figure class="th-vf">
-          <div class="aa-photo th-photo"><img loading="lazy" decoding="async" src="me.jpg" alt="Wei Ting at a café in London" onerror="this.remove()"></div>
+          <div class="aa-photo th-photo"><img loading="lazy" src="me.jpg" alt="Wei Ting at a café in London" onerror="this.remove()"></div>
           <span class="vf-c vf-tl" aria-hidden="true"></span><span class="vf-c vf-tr" aria-hidden="true"></span><span class="vf-c vf-bl" aria-hidden="true"></span><span class="vf-c vf-br" aria-hidden="true"></span>
         </figure>
       <div class="abt-main">
@@ -645,7 +655,7 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
           <div class="abt-e"><p class="abt-t">BSc Business Management and Marketing</p><p class="abt-d">2022 – 2025</p><p class="abt-s">Cardiff University</p></div>
         </div></div>
         <div class="abt-row"><h3>what I do</h3><div><p class="abt-skills">Social Content · Copywriting · Short&#8209;form Video · Advertising Design · Paid Ads · Campaign Strategy</p></div></div>
-        <div class="abt-row abt-tools"><h3>tools</h3><div><ul class="th-logos"><li><img loading="lazy" decoding="async" src="assets/CapCut-Circle-Logo-PNG-SVG-Vector-01.png" alt="CapCut"></li><li><img loading="lazy" decoding="async" src="assets/Canva-New-Logo.png" alt="Canva"></li><li><img loading="lazy" decoding="async" src="proton/icon-meta.svg" alt="Meta Ads Manager"></li><li><img loading="lazy" decoding="async" src="proton/icon-tiktok-black.svg" alt="TikTok Ads Manager"></li><li><img loading="lazy" decoding="async" src="assets/image.png" alt="Adobe Lightroom"></li><li><img loading="lazy" decoding="async" src="assets/8983331b9d612462f291488b96351779_icon.png" alt="Nano Banana"></li></ul></div></div>
+        <div class="abt-row abt-tools"><h3>tools</h3><div><ul class="th-logos"><li><img loading="lazy" src="assets/CapCut-Circle-Logo-PNG-SVG-Vector-01.png" alt="CapCut"></li><li><img loading="lazy" src="assets/Canva-New-Logo.png" alt="Canva"></li><li><img loading="lazy" src="proton/icon-meta.svg" alt="Meta Ads Manager"></li><li><img loading="lazy" src="proton/icon-tiktok-black.svg" alt="TikTok Ads Manager"></li><li><img loading="lazy" src="assets/image.png" alt="Adobe Lightroom"></li><li><img loading="lazy" src="assets/8983331b9d612462f291488b96351779_icon.png" alt="Nano Banana"></li></ul></div></div>
       </div>
     </div>
   </div>
@@ -662,7 +672,7 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
     <p class="mc-title" role="heading" aria-level="2">My Content</p>
   </div>
   <div class="mc-in">
-    <div class="mc-video"><button type="button" data-vimeo="1235279857" data-title="0.5x selfie tip" aria-label="Play the 0.5x selfie tip video"><img loading="lazy" decoding="async" src="assets/personal-video-cover.jpg" alt="0.5x wide-angle selfie in front of the Sagrada Família"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div>
+    <div class="mc-video"><button type="button" data-vimeo="1235279857" data-title="0.5x selfie tip" aria-label="Play the 0.5x selfie tip video"><img loading="lazy" src="assets/personal-video-cover.jpg" alt="0.5x wide-angle selfie in front of the Sagrada Família"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div>
     <div class="mc-txt">
       <h3>0.5x selfie tip</h3>
       <p>How to take a flattering wide-angle selfie, in 11 seconds. Filmed at the Sagrada Família, Barcelona, with trending background music.</p>
@@ -670,16 +680,16 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
       <table class="mc-tab">
         <thead><tr><th><span class="sr">Platform</span></th><th>views</th><th>likes</th><th>comments</th><th>saves</th><th>shares</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><img loading="lazy" decoding="async" class="rn" src="proton/icon-rednote.svg" alt="">RedNote</th><td>453K</td><td>17.8K</td><td>419</td><td>7.4K</td><td>4.3K</td></tr>
-          <tr><th scope="row"><img loading="lazy" decoding="async" src="proton/icon-tiktok.svg" alt="">Douyin (TikTok)</th><td>106K</td><td>1K</td><td>65</td><td>344</td><td>1.5K</td></tr>
+          <tr><th scope="row"><img loading="lazy" class="rn" src="proton/icon-rednote.svg" alt="">RedNote</th><td>453K</td><td>17.8K</td><td>419</td><td>7.4K</td><td>4.3K</td></tr>
+          <tr><th scope="row"><img loading="lazy" src="proton/icon-tiktok.svg" alt="">Douyin (TikTok)</th><td>106K</td><td>1K</td><td>65</td><td>344</td><td>1.5K</td></tr>
           <tr class="mc-sum"><th scope="row">Total</th><td>559K</td><td>18.8K</td><td>484</td><td>7.8K</td><td>5.8K</td></tr>
         </tbody>
       </table>
-      <div class="mc-proof"><button type="button" data-proof="rednote" aria-label="Enlarge the RedNote analytics screenshot"><img decoding="async" src="proton/proof-rednote-thumb.jpg" alt="RedNote analytics for the 0.5x selfie tip" loading="lazy"><span>RedNote</span></button><button type="button" data-proof="douyin" aria-label="Enlarge the Douyin (TikTok) analytics screenshot"><img decoding="async" src="proton/proof-douyin-thumb.jpg" alt="Douyin (TikTok) analytics for the 0.5x selfie tip" loading="lazy"><span>Douyin (TikTok)</span></button></div>
+      <div class="mc-proof"><button type="button" data-proof="rednote" aria-label="Enlarge the RedNote analytics screenshot"><img src="proton/proof-rednote-thumb.jpg" alt="RedNote analytics for the 0.5x selfie tip" loading="lazy"><span>RedNote</span></button><button type="button" data-proof="douyin" aria-label="Enlarge the Douyin (TikTok) analytics screenshot"><img src="proton/proof-douyin-thumb.jpg" alt="Douyin (TikTok) analytics for the 0.5x selfie tip" loading="lazy"><span>Douyin (TikTok)</span></button></div>
     </div>
   </div>
   <dialog class="mc-dlg" aria-label="Analytics screenshot">
-    <img decoding="async" alt=""><p>Labels translated from Chinese. Figures are from the original screenshot.</p>
+    <img alt=""><p>Labels translated from Chinese. Figures are from the original screenshot.</p>
     <div><button type="button" class="mc-orig">Show original</button><button type="button" class="mc-close">Close</button></div>
   </dialog>
 </section>
@@ -722,11 +732,11 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <p>People talked most about the modern design, the roomy interior and the EV features.</p>
               <p class="pc-ig"><a href="https://www.instagram.com/protonemaspenangjuru/" target="_blank" rel="noopener" aria-label="protonemaspenangjuru on Instagram">@protonemaspenangjuru ↗</a></p>
               <ul class="pc-tags" aria-label="What I did"><li>Teaser design</li><li>Ideation</li><li>Filming</li><li>Editing</li><li>Publishing</li></ul>
-              <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" decoding="async" src="proton/icon-facebook.svg" alt=""><span>Facebook</span></li><li><img loading="lazy" decoding="async" src="proton/icon-instagram.svg" alt=""><span>Instagram</span></li><li><img loading="lazy" decoding="async" src="proton/icon-tiktok.svg" alt=""><span>TikTok</span></li></ul></div>
+              <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" src="proton/icon-facebook.svg" alt=""><span>Facebook</span></li><li><img loading="lazy" src="proton/icon-instagram.svg" alt=""><span>Instagram</span></li><li><img loading="lazy" src="proton/icon-tiktok.svg" alt=""><span>TikTok</span></li></ul></div>
             <div class="pc-vis pc-social">
-              <figure><div class="vm"><button type="button" data-vimeo="1235280141" data-title="Proton e.MAS 5 teaser" aria-label="Play Proton e.MAS 5 teaser"><img decoding="async" src="assets/emas-video-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>Pre-launch</b>Animated teaser</figcaption></figure>
-              <figure><div class="vm"><button type="button" data-vimeo="1255549442" data-title="Proton e.MAS 5 public reaction" aria-label="Play Proton e.MAS 5 public reaction"><img decoding="async" src="proton/reaction-video.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>Public reaction</b></figcaption></figure>
-              <figure class="pc-eps"><div><img decoding="async" src="proton/reaction-ep1.jpg" alt="Public Reactions to the Proton e.MAS 5, episode 1 cover" loading="lazy"><img decoding="async" src="proton/reaction-ep2.jpg" alt="Public Reactions to the Proton e.MAS 5, episode 2 cover" loading="lazy"><img decoding="async" src="proton/reaction-ep3.jpg" alt="Public Reactions to the Proton e.MAS 5, episode 3 cover" loading="lazy"><img decoding="async" src="proton/reaction-ep4.jpg" alt="Public Reactions to the Proton e.MAS 5, episode 4 cover" loading="lazy"><img decoding="async" src="proton/reaction-ep5.jpg" alt="Public Reactions to the Proton e.MAS 5, episode 5 cover" loading="lazy"></div><figcaption><b>Full series</b>EP. 1–5</figcaption></figure>
+              <figure><div class="vm"><button type="button" data-vimeo="1235280141" data-title="Proton e.MAS 5 teaser" aria-label="Play Proton e.MAS 5 teaser"><img src="assets/emas-video-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>Pre-launch</b>Animated teaser</figcaption></figure>
+              <figure><div class="vm"><button type="button" data-vimeo="1255549442" data-title="Proton e.MAS 5 public reaction" aria-label="Play Proton e.MAS 5 public reaction"><img src="proton/reaction-video.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>Public reaction</b></figcaption></figure>
+              <figure class="pc-eps"><div><img src="proton/reaction-ep1.jpg" alt="Public Reactions to the Proton e.MAS 5, episode 1 cover" loading="lazy"><img src="proton/reaction-ep2.jpg" alt="Public Reactions to the Proton e.MAS 5, episode 2 cover" loading="lazy"><img src="proton/reaction-ep3.jpg" alt="Public Reactions to the Proton e.MAS 5, episode 3 cover" loading="lazy"><img src="proton/reaction-ep4.jpg" alt="Public Reactions to the Proton e.MAS 5, episode 4 cover" loading="lazy"><img src="proton/reaction-ep5.jpg" alt="Public Reactions to the Proton e.MAS 5, episode 5 cover" loading="lazy"></div><figcaption><b>Full series</b>EP. 1–5</figcaption></figure>
             </div>
           </div>
 
@@ -734,10 +744,10 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
             <div class="pc-txt"><h4><b>02</b>Influencer Marketing</h4>
               <p>Brought in two local KOLs, with about 116K followers between them, to film at the launch event and share the car with their audience.</p>
               <ul class="pc-tags" aria-label="What I did"><li>KOL sourcing</li><li>Scripting</li></ul>
-              <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" decoding="async" src="proton/icon-instagram.svg" alt=""><span>Instagram</span></li></ul></div>
+              <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" src="proton/icon-instagram.svg" alt=""><span>Instagram</span></li></ul></div>
             <div class="pc-vis pc-kol">
-              <figure><div class="vm"><button type="button" data-vimeo="1255549511" data-title="KOL video by _wenjingg" aria-label="Play KOL video by _wenjingg"><img decoding="async" src="proton/kol-video.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>@_wenjingg</b></figcaption><dl class="pc-ad"><div><dt>views</dt><dd>56.1K</dd></div><div><dt>likes</dt><dd>1.6K</dd></div></dl></figure>
-              <figure><img decoding="async" src="proton/kol-evonn.jpg" alt="KOL evonn_von next to a Proton e.MAS Juru Auto City banner" loading="lazy"><figcaption><b>@evonn_von</b></figcaption><dl class="pc-ad"><div><dt>views</dt><dd>9,913</dd></div><div><dt>shares</dt><dd>81</dd></div></dl></figure>
+              <figure><div class="vm"><button type="button" data-vimeo="1255549511" data-title="KOL video by _wenjingg" aria-label="Play KOL video by _wenjingg"><img src="proton/kol-video.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>@_wenjingg</b></figcaption><dl class="pc-ad"><div><dt>views</dt><dd>56.1K</dd></div><div><dt>likes</dt><dd>1.6K</dd></div></dl></figure>
+              <figure><img src="proton/kol-evonn.jpg" alt="KOL evonn_von next to a Proton e.MAS Juru Auto City banner" loading="lazy"><figcaption><b>@evonn_von</b></figcaption><dl class="pc-ad"><div><dt>views</dt><dd>9,913</dd></div><div><dt>shares</dt><dd>81</dd></div></dl></figure>
             </div>
           </div>
         </section>
@@ -752,11 +762,11 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
             <div class="pc-txt"><h4>Paid Ads</h4>
               <p class="pc-ig"><a href="https://www.facebook.com/protoncsprimaauto" target="_blank" rel="noopener" aria-label="protoncsprimaauto on Facebook">@protoncsprimaauto ↗</a></p>
               <ul class="pc-tags" aria-label="What I did"><li>Meta Ads Manager</li><li>Call-to-action (CTA)</li></ul>
-              <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" decoding="async" src="proton/icon-facebook.svg" alt=""><span>Facebook</span></li></ul></div>
+              <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" src="proton/icon-facebook.svg" alt=""><span>Facebook</span></li></ul></div>
             <div class="pc-vis pc-road">
-              <figure class="pc-poster"><img decoding="async" src="proton/roadshow-poster.jpg" alt="Sunway Carnival Mall Roadshow poster ad, 4 to 7 September 2025, with a WhatsApp call-to-action button" loading="lazy"><figcaption><b>Poster ad</b></figcaption><dl class="pc-ad"><div><dt>likes</dt><dd>666</dd></div><div><dt>shares</dt><dd>14</dd></div></dl></figure>
-              <figure><img decoding="async" src="proton/roadshow-cn.jpg" alt="Chinese roadshow video ad cover: biggest, most fun, most offers" loading="lazy"><figcaption><b>Video ad 1</b></figcaption><dl class="pc-ad"><div><dt>views</dt><dd>160K</dd></div><div><dt>likes</dt><dd>333</dd></div><div><dt>shares</dt><dd>21</dd></div></dl></figure>
-              <figure><img decoding="async" src="proton/roadshow-en.jpg" alt="English roadshow video ad cover" loading="lazy"><figcaption><b>Video ad 2</b></figcaption><dl class="pc-ad"><div><dt>views</dt><dd>107K</dd></div><div><dt>likes</dt><dd>164</dd></div><div><dt>shares</dt><dd>8</dd></div></dl></figure>
+              <figure class="pc-poster"><img src="proton/roadshow-poster.jpg" alt="Sunway Carnival Mall Roadshow poster ad, 4 to 7 September 2025, with a WhatsApp call-to-action button" loading="lazy"><figcaption><b>Poster ad</b></figcaption><dl class="pc-ad"><div><dt>likes</dt><dd>666</dd></div><div><dt>shares</dt><dd>14</dd></div></dl></figure>
+              <figure><img src="proton/roadshow-cn.jpg" alt="Chinese roadshow video ad cover: biggest, most fun, most offers" loading="lazy"><figcaption><b>Video ad 1</b></figcaption><dl class="pc-ad"><div><dt>views</dt><dd>160K</dd></div><div><dt>likes</dt><dd>333</dd></div><div><dt>shares</dt><dd>21</dd></div></dl></figure>
+              <figure><img src="proton/roadshow-en.jpg" alt="English roadshow video ad cover" loading="lazy"><figcaption><b>Video ad 2</b></figcaption><dl class="pc-ad"><div><dt>views</dt><dd>107K</dd></div><div><dt>likes</dt><dd>164</dd></div><div><dt>shares</dt><dd>8</dd></div></dl></figure>
             </div>
           </div>
         </section>
@@ -775,11 +785,11 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <p>Three short videos on speed, maintenance and battery range.</p>
               <p class="pc-ig"><a href="https://www.instagram.com/protonemaspenangjuru/" target="_blank" rel="noopener" aria-label="protonemaspenangjuru on Instagram">@protonemaspenangjuru ↗</a></p>
               <ul class="pc-tags" aria-label="What I did"><li>Ideation</li><li>Scripting</li><li>Filming</li><li>Editing</li></ul>
-              <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" decoding="async" src="proton/icon-instagram.svg" alt=""><span>Instagram</span></li><li><img loading="lazy" decoding="async" src="proton/icon-tiktok.svg" alt=""><span>TikTok</span></li></ul></div>
+              <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" src="proton/icon-instagram.svg" alt=""><span>Instagram</span></li><li><img loading="lazy" src="proton/icon-tiktok.svg" alt=""><span>TikTok</span></li></ul></div>
             <div class="pc-vis pc-three">
-              <figure><div class="vm"><button type="button" data-vimeo="1235279971" data-title="EV can't go fast?" aria-label="Play EV can't go fast?"><img decoding="async" src="assets/ev-car-introduction-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>EV can't go fast?</b></figcaption></figure>
-              <figure><div class="vm"><button type="button" data-vimeo="1235279950" data-title="EV maintenance" aria-label="Play EV maintenance"><img decoding="async" src="assets/ev-maintenance-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>EV maintenance</b></figcaption></figure>
-              <figure><div class="vm"><button type="button" data-vimeo="1235279994" data-title="EV battery range" aria-label="Play EV battery range"><img decoding="async" src="assets/ev-battery-range-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>EV battery range</b></figcaption></figure>
+              <figure><div class="vm"><button type="button" data-vimeo="1235279971" data-title="EV can't go fast?" aria-label="Play EV can't go fast?"><img src="assets/ev-car-introduction-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>EV can't go fast?</b></figcaption></figure>
+              <figure><div class="vm"><button type="button" data-vimeo="1235279950" data-title="EV maintenance" aria-label="Play EV maintenance"><img src="assets/ev-maintenance-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>EV maintenance</b></figcaption></figure>
+              <figure><div class="vm"><button type="button" data-vimeo="1235279994" data-title="EV battery range" aria-label="Play EV battery range"><img src="assets/ev-battery-range-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>EV battery range</b></figcaption></figure>
             </div>
           </div>
           <div class="pc-row pc-right">
@@ -788,9 +798,9 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <p>Edited in a humorous, variety-show style, with funny subtitles, sound effects and quick pacing.</p>
               <p class="pc-ig"><a href="https://www.instagram.com/protoncsprima4s/reels/" target="_blank" rel="noopener" aria-label="protoncsprima4s on Instagram">@protoncsprima4s ↗</a></p>
               <ul class="pc-tags" aria-label="What I did"><li>Editing</li><li>Subtitles</li><li>Sound effects</li></ul>
-              <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" decoding="async" src="proton/icon-instagram.svg" alt=""><span>Instagram</span></li><li><img loading="lazy" decoding="async" src="proton/icon-facebook.svg" alt=""><span>Facebook</span></li></ul></div>
+              <ul class="pc-on" aria-label="Platforms"><li><img loading="lazy" src="proton/icon-instagram.svg" alt=""><span>Instagram</span></li><li><img loading="lazy" src="proton/icon-facebook.svg" alt=""><span>Facebook</span></li></ul></div>
             <div class="pc-vis">
-              <figure><div class="vm vm-wide"><button type="button" data-vimeo="1235346897" data-title="Test drive highlights" aria-label="Play Test drive highlights"><img decoding="async" src="assets/ev-test-drive-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>Test drive highlights</b></figcaption></figure>
+              <figure><div class="vm vm-wide"><button type="button" data-vimeo="1235346897" data-title="Test drive highlights" aria-label="Play Test drive highlights"><img src="assets/ev-test-drive-cover.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>Test drive highlights</b></figcaption></figure>
             </div>
           </div>
         </section>
@@ -810,9 +820,9 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <ul class="pc-tags" aria-label="What I did"><li>Concept</li><li>Shot direction</li><li>Prompting</li><li>AI video</li></ul>
               <p class="pc-note">Personal concept, not brand work.</p></div>
             <div class="pc-vis pc-three">
-              <figure><div class="vm"><button type="button" data-vimeo="1235278820" data-title="AI fashion film" aria-label="Play the AI fashion film"><img decoding="async" src="ai/film-person.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>The film</b></figcaption></figure>
-              <figure><img decoding="async" src="ai/still.jpg" alt="AI-generated still: a cream skirt and black sandals in motion" loading="lazy"><figcaption><b>Film still</b></figcaption></figure>
-              <figure><img decoding="async" src="assets/bullet-scene.jpg" alt="Reference photo of a white street with shops under a blue sky" loading="lazy"><figcaption><b>Scene reference</b></figcaption></figure>
+              <figure><div class="vm"><button type="button" data-vimeo="1235278820" data-title="AI fashion film" aria-label="Play the AI fashion film"><img src="ai/film-person.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>The film</b></figcaption></figure>
+              <figure><img src="ai/still.jpg" alt="AI-generated still: a cream skirt and black sandals in motion" loading="lazy"><figcaption><b>Film still</b></figcaption></figure>
+              <figure><img src="assets/bullet-scene.jpg" alt="Reference photo of a white street with shops under a blue sky" loading="lazy"><figcaption><b>Scene reference</b></figcaption></figure>
             </div>
           </div>
           <div class="pc-row pc-right">
@@ -820,10 +830,10 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <p>I built each one from several angles first, so they look the same in every shot.</p>
               <ul class="pc-tags" aria-label="What I did"><li>Reference research</li><li>Character design</li><li>Product views</li></ul></div>
             <div class="pc-vis ai-refs">
-              <figure><img decoding="async" src="ai/character.jpg" alt="Character sheet: one woman shown close up and from the front, side and back" loading="lazy"><figcaption><b>Character</b></figcaption></figure>
-              <figure><img decoding="async" src="ai/bag.jpg" alt="Cream handbag shown from seven angles" loading="lazy"><figcaption><b>Handbag</b></figcaption></figure>
-              <figure><img decoding="async" src="ai/cup.jpg" alt="White coffee cup shown from seven angles" loading="lazy"><figcaption><b>Coffee cup</b></figcaption></figure>
-              <figure><img decoding="async" src="ai/sunglasses.jpg" alt="Black sunglasses shown from seven angles" loading="lazy"><figcaption><b>Sunglasses</b></figcaption></figure>
+              <figure><img src="ai/character.jpg" alt="Character sheet: one woman shown close up and from the front, side and back" loading="lazy"><figcaption><b>Character</b></figcaption></figure>
+              <figure><img src="ai/bag.jpg" alt="Cream handbag shown from seven angles" loading="lazy"><figcaption><b>Handbag</b></figcaption></figure>
+              <figure><img src="ai/cup.jpg" alt="White coffee cup shown from seven angles" loading="lazy"><figcaption><b>Coffee cup</b></figcaption></figure>
+              <figure><img src="ai/sunglasses.jpg" alt="Black sunglasses shown from seven angles" loading="lazy"><figcaption><b>Sunglasses</b></figcaption></figure>
             </div>
           </div>
           <div class="pc-row pc-right">
@@ -852,7 +862,7 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <p>A Valentine's campaign that turns a Welsh chocolate bar brand into a personal gift: add your own message and choose the flavours.</p>
               <ul class="pc-tags" aria-label="What I did"><li>Creative concept</li><li>Ad design</li><li>Copywriting</li></ul>
               <p class="pc-note">BSc concept campaign, not brand work.</p></div>
-            <div class="pc-vis wl-wide"><figure><img decoding="async" src="welsh/youtube.jpg" alt="YouTube ad mock-up: Share Love, Share Wales in gold on red, with a chocolate box and the Welsh flag" loading="lazy"><figcaption><b>Skippable YouTube ad</b></figcaption></figure></div>
+            <div class="pc-vis wl-wide"><figure><img src="welsh/youtube.jpg" alt="YouTube ad mock-up: Share Love, Share Wales in gold on red, with a chocolate box and the Welsh flag" loading="lazy"><figcaption><b>Skippable YouTube ad</b></figcaption></figure></div>
           </div>
           <div class="pc-row pc-right">
             <div class="pc-txt"><h4><b>02</b>The Strategy</h4>
@@ -867,9 +877,9 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <p>The plan also uses TikTok micro-influencers for unboxings, reviews and live shopping.</p>
               <ul class="pc-tags" aria-label="What I did"><li>Instagram ads</li><li>Out-of-home</li><li>Influencer plan</li><li>Sales promotion</li></ul></div>
             <div class="pc-vis wl-ads">
-              <figure><img decoding="async" src="welsh/ig-post.jpg" alt="Instagram sponsored post mock-up with a Learn more button" loading="lazy"><figcaption><b>Instagram post</b></figcaption></figure>
-              <figure><img decoding="async" src="welsh/ig-story.jpg" alt="Instagram sponsored Story mock-up with a countdown sticker" loading="lazy"><figcaption><b>Instagram Story</b></figcaption></figure>
-              <figure><img decoding="async" src="welsh/billboard.jpg" alt="Street billboard mock-up with a QR code" loading="lazy"><figcaption><b>Billboard</b></figcaption></figure>
+              <figure><img src="welsh/ig-post.jpg" alt="Instagram sponsored post mock-up with a Learn more button" loading="lazy"><figcaption><b>Instagram post</b></figcaption></figure>
+              <figure><img src="welsh/ig-story.jpg" alt="Instagram sponsored Story mock-up with a countdown sticker" loading="lazy"><figcaption><b>Instagram Story</b></figcaption></figure>
+              <figure><img src="welsh/billboard.jpg" alt="Street billboard mock-up with a QR code" loading="lazy"><figcaption><b>Billboard</b></figcaption></figure>
             </div>
           </div>
         </section>
@@ -889,10 +899,10 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <ul class="pc-tags" aria-label="What I did"><li>Concept</li><li>User journey</li><li>Reward system</li><li>App mock-ups</li></ul>
               <p class="pc-note">MSc concept project, not brand work.</p></div>
             <div class="pc-vis lm-app">
-              <figure><img decoding="async" src="lime/earn.jpg" alt="App screen: take a ride, CO2 saved is calculated, earn EcoPoints" loading="lazy"><figcaption><b>How it works</b></figcaption></figure>
-              <figure><img decoding="async" src="lime/trip.jpg" alt="App screen: trip summary with carbon saved and points earned" loading="lazy"><figcaption><b>After a ride</b></figcaption></figure>
-              <figure><img decoding="async" src="lime/dashboard.jpg" alt="App screen: points balance and weekly CO2 saved" loading="lazy"><figcaption><b>Weekly impact</b></figcaption></figure>
-              <figure><img decoding="async" src="lime/redeem.jpg" alt="App screen: rewards such as free unlocks, day pass discounts and ride credit" loading="lazy"><figcaption><b>Spend points</b></figcaption></figure>
+              <figure><img src="lime/earn.jpg" alt="App screen: take a ride, CO2 saved is calculated, earn EcoPoints" loading="lazy"><figcaption><b>How it works</b></figcaption></figure>
+              <figure><img src="lime/trip.jpg" alt="App screen: trip summary with carbon saved and points earned" loading="lazy"><figcaption><b>After a ride</b></figcaption></figure>
+              <figure><img src="lime/dashboard.jpg" alt="App screen: points balance and weekly CO2 saved" loading="lazy"><figcaption><b>Weekly impact</b></figcaption></figure>
+              <figure><img src="lime/redeem.jpg" alt="App screen: rewards such as free unlocks, day pass discounts and ride credit" loading="lazy"><figcaption><b>Spend points</b></figcaption></figure>
             </div>
           </div>
           <div class="pc-row pc-right">
@@ -939,9 +949,10 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.15 });
   document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 6) * 110 + 'ms'; io.observe(el); });
 
-  // get ready to talk to Vimeo as soon as someone is about to press play
-  document.addEventListener('pointerover', function warm(e) { if (!e.target.closest('[data-vimeo]')) return; document.removeEventListener('pointerover', warm);
-    ['https://player.vimeo.com', 'https://i.vimeocdn.com', 'https://f.vimeocdn.com'].forEach(h => { const l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; document.head.appendChild(l); }); });
+  // once the page is up, fetch every picture in the background (top to bottom, four at a time) so none appear late
+  addEventListener('load', () => { const q = [...document.querySelectorAll('img[loading="lazy"]')];
+    const next = () => { const i = q.shift(); if (!i) return; if (i.complete && i.naturalWidth) return next(); i.addEventListener('load', next, { once:true }); i.addEventListener('error', next, { once:true }); i.loading = 'eager'; };
+    for (let k = 0; k < 4; k++) next(); });
 
   // looping animations only run while their section is on screen
   const idleIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle', !e.isIntersecting)));
@@ -954,7 +965,7 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
   document.querySelectorAll('.row').forEach(row => row.addEventListener('click', () => {
     const item = row.parentElement, open = !item.classList.contains('open'), y = row.getBoundingClientRect().top;
     closeCases();
-    if (open) { item.classList.add('open', 'in'); row.setAttribute('aria-expanded', 'true'); caseIO.observe(item.querySelector('.case')); }
+    if (open) { item.classList.add('open', 'in'); row.setAttribute('aria-expanded', 'true'); caseIO.observe(item.querySelector('.case')); if (item.querySelector('[data-vimeo]')) vimeoReady(); }
     scrollBy({ top: row.getBoundingClientRect().top - y, behavior:'instant' });
   }));
   // floating X (or Esc): close and go back to the folder
@@ -963,11 +974,19 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
   caseX.addEventListener('click', closeOpen);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) closeOpen(); });
 
-  // click-to-play Vimeo covers; one plays at a time, and closing a case puts the cover back
-  const resetVimeo = () => document.querySelectorAll('iframe[data-vm]').forEach(f => f.cover && f.replaceWith(f.cover));
-  document.querySelectorAll('[data-vimeo]').forEach(b => b.addEventListener('click', () => { resetVimeo();
-    const f = document.createElement('iframe'); f.dataset.vm = ''; f.cover = b; f.title = b.dataset.title; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
-    f.src = 'https://player.vimeo.com/video/' + b.dataset.vimeo + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1'; b.replaceWith(f); }));
+  // click-to-play Vimeo covers. The cover stays until the video is really playing, so there is no black flash;
+  // one plays at a time, and closing a case puts the cover back
+  const resetVimeo = () => document.querySelectorAll('iframe[data-vm]').forEach(f => { const box = f.parentElement; f.remove(); box.classList.remove('vm-wait'); box.querySelector('[data-vimeo]').inert = false; });
+  const vimeoReady = () => { if (vimeoReady.done) return; vimeoReady.done = true;
+    ['https://player.vimeo.com', 'https://i.vimeocdn.com', 'https://f.vimeocdn.com'].forEach(h => { const l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; document.head.appendChild(l); }); };
+  const showVimeo = f => { f.classList.add('vm-on'); f.parentElement && f.parentElement.classList.remove('vm-wait'); };
+  addEventListener('message', e => { if (e.origin !== 'https://player.vimeo.com') return; const f = [...document.querySelectorAll('iframe[data-vm]')].find(x => x.contentWindow === e.source); if (!f) return;
+    let m = e.data; if (typeof m === 'string') try { m = JSON.parse(m); } catch { return; }
+    if (m.event === 'ready') { ['playing', 'timeupdate'].forEach(v => f.contentWindow.postMessage({ method:'addEventListener', value:v }, 'https://player.vimeo.com')); setTimeout(showVimeo, 2500, f); }
+    if (m.event === 'playing' || m.event === 'timeupdate') showVimeo(f); });
+  document.querySelectorAll('[data-vimeo]').forEach(b => { b.addEventListener('pointerover', vimeoReady); b.addEventListener('click', () => { resetVimeo(); vimeoReady();
+    const f = document.createElement('iframe'), box = b.parentElement; f.dataset.vm = ''; f.title = b.dataset.title; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
+    f.src = 'https://player.vimeo.com/video/' + b.dataset.vimeo + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1'; box.classList.add('vm-wait'); b.inert = true; box.appendChild(f); setTimeout(showVimeo, 7000, f); }); });
 
   // analytics screenshots: enlarge, and switch between the English and original versions
   (() => { const d = document.querySelector('.mc-dlg'), img = d.querySelector('img'), o = d.querySelector('.mc-orig'); let key, orig;
