@@ -704,6 +704,16 @@ header nav a[aria-current]:not(.cv-btn) {color:#1f1f1d; border-bottom-color:#85C
 #work .item::before {height:24px; top:-22px; width:118px;}
 #work .item::after {top:-17px; font-size:11px;}
 }
+header .cv-btn {cursor:pointer;}
+header .cv-ar {transition:transform .15s ease;}
+header .cv-btn[aria-expanded="true"] .cv-ar {transform:rotate(180deg);}
+.cv-menu {position:absolute; z-index:5; min-width:148px; background:#fdfcf6; border:1.5px solid #2b2b29; border-radius:4px; font-family:'Courier Prime',monospace;}
+.cv-menu[hidden] {display:none;}
+header .cv-menu a {margin:0;}
+.cv-menu a {display:flex; justify-content:space-between; align-items:center; gap:18px; min-height:44px; padding:2px 16px 0; box-sizing:border-box; font-size:15px; color:#1f1f1d; text-decoration:none;}
+.cv-menu a + a {border-top:1.2px dashed rgba(43,43,41,.3);}
+.cv-menu a:hover {background:#dcf0f1;}
+.cv-menu a:focus-visible {outline:3px solid #85CED1; outline-offset:-3px;}
 </style>
 </head>
 <body>
@@ -711,7 +721,7 @@ header nav a[aria-current]:not(.cv-btn) {color:#1f1f1d; border-bottom-color:#85C
 
 <div class="fog" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<header class="mono"><span>Wei Ting Tan</span><nav><a href="#about">about</a><a href="#content">content</a><a href="#work">work</a><a href="#contact">contact</a><a class="cv-btn" href="Wei-Ting-Tan-CV.pdf" download><svg class="cv-ic" viewBox="0 0 24 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" filter="url(#rough-ui)"><path d="M3 2 H15 L21 8 V28 H3 Z"/><path d="M15 2 V8 H21"/><path d="M7 14 H17 M7 18 H17 M7 22 H13"/></g></svg><span class="cv-t">download cv</span><span class="cv-ar">↓</span><svg class="cv-sq" viewBox="0 0 120 10" aria-hidden="true"><path d="M2 6 C14 1 22 9 34 5 S56 1 68 5 S92 9 118 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" filter="url(#rough-ui)"/></svg></a></nav></header>
+<header class="mono"><span>Wei Ting Tan</span><nav><a href="#about">about</a><a href="#content">content</a><a href="#work">work</a><a href="#contact">contact</a><a class="cv-btn" href="Wei-Ting-Tan-CV.pdf" target="_blank" rel="noopener" role="button" aria-haspopup="true" aria-expanded="false" aria-controls="cv-menu"><svg class="cv-ic" viewBox="0 0 24 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" filter="url(#rough-ui)"><path d="M3 2 H15 L21 8 V28 H3 Z"/><path d="M15 2 V8 H21"/><path d="M7 14 H17 M7 18 H17 M7 22 H13"/></g></svg><span class="cv-t">my cv</span><span class="cv-ar">↓</span><svg class="cv-sq" viewBox="0 0 120 10" aria-hidden="true"><path d="M2 6 C14 1 22 9 34 5 S56 1 68 5 S92 9 118 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" filter="url(#rough-ui)"/></svg></a></nav><div class="cv-menu" id="cv-menu" hidden><a href="Wei-Ting-Tan-CV.pdf" target="_blank" rel="noopener">view <span aria-hidden="true">↗</span></a><a href="Wei-Ting-Tan-CV.pdf" download>download <span aria-hidden="true">↓</span></a></div></header>
 
 <section class="hero">
   <div class="hl hl-keys">
@@ -1099,6 +1109,16 @@ header nav a[aria-current]:not(.cv-btn) {color:#1f1f1d; border-bottom-color:#85C
   addEventListener('scroll', settle, { passive:true });
   addEventListener('touchstart', () => { touching = true; clearTimeout(rest); }, { passive:true });
   ['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => { touching = e.touches.length > 0; if (!touching) settle(); }, { passive:true }));
+
+  // my cv: choose view or download
+  (() => { const b = document.querySelector('.cv-btn'), m = document.querySelector('.cv-menu'), h = document.querySelector('header');
+    const set = open => { m.hidden = !open; b.setAttribute('aria-expanded', open); if (!open) return; const r = b.getBoundingClientRect(), o = h.getBoundingClientRect(); m.style.top = r.bottom - o.top + 6 + 'px'; m.style.right = o.right - r.right + 'px'; };
+    b.addEventListener('click', e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); set(m.hidden); });
+    b.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); set(m.hidden); } });
+    m.addEventListener('click', () => set(false));
+    document.addEventListener('click', e => { if (!e.target.closest('.cv-btn, .cv-menu')) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) { set(false); b.focus(); } });
+    addEventListener('resize', () => set(false)); addEventListener('scroll', () => { if (!m.hidden) set(false); }, { passive:true }); })();
 
   // looping animations only run while their section is on screen
   const idleIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle', !e.isIntersecting)));
