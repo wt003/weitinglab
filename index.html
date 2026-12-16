@@ -630,6 +630,42 @@ header nav a[aria-current]:not(.cv-btn) {color:#1f1f1d; border-bottom-color:#85C
 .mc-proof {display:grid !important; grid-template-columns:1fr 1fr; gap:14px !important; align-items:start;}
 .mc-proof button {width:100% !important;}
 }
+@media (max-width:640px) {#work .list .item {margin-top:58px !important;}
+#work .list .item:first-child {margin-top:44px !important;}
+.case {margin:0 !important;}
+.case-in.pc {padding:30px 20px 40px !important;}
+.pc-row {padding:38px 0 !important; gap:26px !important;}
+.pc-ev .pc-row:first-child {padding-top:0 !important;}
+.pc-part:last-child .pc-row:last-child {padding-bottom:0 !important;}
+.pc-part {margin-top:52px;}
+.pc-ev {margin-top:0;}
+.pc-txt h4 {margin-bottom:14px;}
+.pc-txt p {line-height:1.65;}
+.pc-txt p + p {margin-top:14px;}
+.pc-tags {gap:10px !important; margin:20px 0 18px !important;}
+.pc-tags li {padding:4px 12px 3px;}
+.pc-social, .pc-kol, .pc-three, .wl-ads {margin-left:-18px !important; margin-right:-18px !important; padding:0 18px 10px !important; gap:16px !important;}
+.pc-vis:has(> figure > .vm-wide) {margin-left:0; margin-right:0;}
+.wl-ads {display:flex !important; align-items:flex-start; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none;}
+.wl-ads::-webkit-scrollbar {display:none;}
+.wl-ads > figure {flex:none;}
+.pc .wl-ads > figure > img {width:auto !important; height:380px !important;}
+.ai-refs, .lm-app {gap:26px 20px !important;}
+.ai-tools > div {display:block; padding:15px 0;}
+.pc .ai-tools dt {margin-bottom:5px; font-size:14px;}
+.pc .ai-tools dd {text-align:left; line-height:1.5;}
+.mc-in {gap:30px !important;}
+.mc-proof {margin-top:30px; gap:18px !important;}
+.mc-tab {margin-top:28px;}
+.mc-tab th, .mc-tab td {padding-top:13px; padding-bottom:13px;}
+.mc-tab th:first-child {width:62px; line-height:1.4;}
+.mc-tab td, .mc-tab thead th + th {padding-left:10px;}
+}
+@media (max-width:350px) {.mc-tab th:first-child {font-size:11px; width:52px;}
+.mc-tab td {font-size:11px;}
+.mc-tab thead th {font-size:9px;}
+.mc-tab td, .mc-tab thead th + th {padding-left:5px;}
+}
 </style>
 </head>
 <body>
@@ -927,6 +963,7 @@ header nav a[aria-current]:not(.cv-btn) {color:#1f1f1d; border-bottom-color:#85C
               <p>Each one leads to a clear next step: learn more, swipe up or scan the QR code.</p>
               <p>The plan also uses TikTok micro-influencers for unboxings, reviews and live shopping.</p>
               <ul class="pc-tags" aria-label="What I did"><li>Instagram ads</li><li>Out-of-home</li><li>Influencer plan</li><li>Sales promotion</li></ul></div>
+            <p class="sw-hint" aria-hidden="true">swipe <i>→</i></p>
             <div class="pc-vis wl-ads">
               <figure><img src="welsh/ig-post.jpg" alt="Instagram sponsored post mock-up with a Learn more button" loading="lazy"><figcaption><b>Instagram post</b></figcaption></figure>
               <figure><img src="welsh/ig-story.jpg" alt="Instagram sponsored Story mock-up with a countdown sticker" loading="lazy"><figcaption><b>Instagram Story</b></figcaption></figure>
