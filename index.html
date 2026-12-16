@@ -602,6 +602,9 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
 @keyframes sw-nudge { 0%,100% { transform:none; } 50% { transform:translateX(4px); } }
 @media (prefers-reduced-motion:reduce) {.sw-hint i {animation:none;}
 }
+@media (min-width:641px) {.pc-film > figure:nth-child(2) {grid-column:span 2; display:flex; flex-direction:column;}
+.pc .pc-film > figure:nth-child(2) > img {flex:1 1 0; min-height:0; height:0; width:100%; aspect-ratio:auto; object-fit:cover; object-position:50% 62%;}
+}
 </style>
 </head>
 <body>
@@ -843,9 +846,8 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
               <ul class="pc-tags" aria-label="What I did"><li>Concept</li><li>Shot direction</li><li>Prompting</li><li>AI video</li></ul>
               <p class="pc-note">Personal concept, not brand work.</p></div>
             <p class="sw-hint" aria-hidden="true">swipe <i>→</i></p>
-            <div class="pc-vis pc-three">
+            <div class="pc-vis pc-three pc-film">
               <figure><div class="vm"><button type="button" data-vimeo="1235278820" data-title="AI fashion film" aria-label="Play the AI fashion film"><img src="ai/film-person.jpg" alt="" loading="lazy"><span class="mc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button></div><figcaption><b>The film</b></figcaption></figure>
-              <figure><img src="ai/still.jpg" alt="AI-generated still: a cream skirt and black sandals in motion" loading="lazy"><figcaption><b>Film still</b></figcaption></figure>
               <figure><img src="assets/bullet-scene.jpg" alt="Reference photo of a white street with shops under a blue sky" loading="lazy"><figcaption><b>Scene reference</b></figcaption></figure>
             </div>
           </div>
