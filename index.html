@@ -476,7 +476,7 @@ html[data-tt="type"] :is(.th-title,.wk-title) i {display:inline-block; transform
 .mc-dlg::backdrop {background:rgba(31,31,29,.6);}
 .mc-dlg img {display:block; width:100%; max-height:70vh; object-fit:contain;}
 .mc-dlg p {margin:12px 0; font-size:14px; line-height:1.5; color:#4a4945;}
-.mc-dlg div {display:flex; justify-content:space-between;}
+.mc-dlg div {display:flex; justify-content:flex-end;}
 .mc-dlg button {padding:7px 14px; border:1.4px solid #2b2b29; border-radius:999px; background:none; font-family:inherit; font-size:14px; color:#1f1f1d; cursor:pointer;}
 .vm {position:relative; aspect-ratio:9/16; border-radius:9px; overflow:hidden; background:#1f1f1d;}
 .vm-wide {aspect-ratio:16/9;}
@@ -738,7 +738,7 @@ header nav a[aria-current]:not(.cv-btn) {color:#1f1f1d; border-bottom-color:#85C
   </div>
   <dialog class="mc-dlg" aria-label="Analytics screenshot">
     <img alt=""><p>Labels translated from Chinese. Figures are from the original screenshot.</p>
-    <div><button type="button" class="mc-orig">Show original</button><button type="button" class="mc-close">Close</button></div>
+    <div><button type="button" class="mc-close">Close</button></div>
   </dialog>
 </section>
 
@@ -1059,11 +1059,10 @@ header nav a[aria-current]:not(.cv-btn) {color:#1f1f1d; border-bottom-color:#85C
     const f = document.createElement('iframe'), box = b.parentElement; f.dataset.vm = ''; f.title = b.dataset.title; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
     f.src = 'https://player.vimeo.com/video/' + b.dataset.vimeo + '?autoplay=1&title=0&byline=0&portrait=0&dnt=1'; box.classList.add('vm-wait'); b.inert = true; box.appendChild(f); setTimeout(showVimeo, 7000, f); }); });
 
-  // analytics screenshots: enlarge, and switch between the English and original versions
-  (() => { const d = document.querySelector('.mc-dlg'), img = d.querySelector('img'), o = d.querySelector('.mc-orig'); let key, orig;
-    const show = v => { orig = v; img.src = 'proton/proof-' + key + (v ? '-original.png' : '-en.png'); img.alt = (key === 'douyin' ? 'Douyin' : 'RedNote') + ' analytics screenshot'; o.textContent = v ? 'Show English' : 'Show original'; };
-    document.querySelectorAll('[data-proof]').forEach(b => b.addEventListener('click', () => { key = b.dataset.proof; show(false); d.showModal(); }));
-    o.addEventListener('click', () => show(!orig)); d.querySelector('.mc-close').addEventListener('click', () => d.close());
+  // analytics screenshots: enlarge
+  (() => { const d = document.querySelector('.mc-dlg'), img = d.querySelector('img');
+    document.querySelectorAll('[data-proof]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.proof; img.src = 'proton/proof-' + k + '-en.png'; img.alt = (k === 'douyin' ? 'Douyin' : 'RedNote') + ' analytics screenshot'; d.showModal(); }));
+    d.querySelector('.mc-close').addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); }); })();
 
   // about: feed the paper when the section comes into view
