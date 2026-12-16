@@ -268,6 +268,13 @@ html[data-about="thread"] .aa-thread {display:block; width:min(1180px,100%);}
 .contact h2 {font-size:clamp(70px,13vw,190px); filter:blur(6px); transition:filter 1.2s; cursor:default;}
 .contact h2:hover {filter:blur(0);}
 .contact h2 span {display:block;}
+.links {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--line);}
+.links a {display:flex; justify-content:space-between; align-items:center; padding:22px 18px 22px 0; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); transition:color .3s, padding .4s;}
+.links a + a {padding-left:18px; border-left:1px solid var(--line);}
+.links a:hover {color:var(--red);}
+.links a span:last-child {transition:transform .4s;}
+.links a:hover span:last-child {transform:translate(4px,-4px);}
+.links small {display:block; color:var(--mute); margin-top:4px;}
 .about h2.reveal.in {filter:blur(2.5px);}
 .contact h2.reveal.in {filter:blur(6px);}
 .contact h2.reveal.in:hover {filter:blur(0);}
@@ -294,6 +301,8 @@ header {padding:16px 20px; background:rgba(230,229,224,.88); backdrop-filter:blu
 .about {padding:10vh 20px 8vh;}
 .contact {padding:10vh 20px 0; min-height:auto;}
 .contact h2, .contact h2.reveal.in {filter:blur(1.5px);}
+.links {grid-template-columns:1fr 1fr;}
+.links a:nth-child(3) {border-left:0; padding-left:0;}
 }
 @media (prefers-reduced-motion:reduce) {*, body::after {animation:none !important; transition:none !important;}
 .reveal, .case-in {opacity:1; filter:none; transform:none;}
@@ -604,6 +613,13 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
 }
 @media (min-width:641px) {.pc-film > figure:nth-child(2) {grid-column:span 2; display:flex; flex-direction:column;}
 .pc .pc-film > figure:nth-child(2) > img {flex:1 1 0; min-height:0; height:0; width:100%; aspect-ratio:auto; object-fit:cover; object-position:50% 62%;}
+}
+@media (max-width:760px) {header {display:flex !important; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:12px 20px 0 !important; border-bottom:1px solid #d9d6cb;}
+header nav {display:contents;}
+header .cv-btn {margin-left:0 !important;}
+header::after {content:""; order:1; flex:0 0 100%; height:0;}
+header nav a:not(.cv-btn) {display:block; order:2; margin:6px -4px 0; padding:9px 4px 7px; font-size:14px; line-height:1.2; color:#6a685f; border-bottom:3px solid transparent; transition:border-color .2s ease, color .2s ease;}
+header nav a[aria-current]:not(.cv-btn) {color:#1f1f1d; border-bottom-color:#85CED1;}
 }
 </style>
 </head>
@@ -982,6 +998,23 @@ header {background:#fdfcf6 !important; backdrop-filter:none !important; -webkit-
 
   // the swipe hint goes away once its row has been swiped
   document.querySelectorAll('.sw-hint').forEach(h => { const r = h.nextElementSibling; r.addEventListener('scroll', function f() { if (r.scrollLeft < 24) return; h.classList.add('off'); r.removeEventListener('scroll', f); }, { passive:true }); });
+
+  // header: mark the page on screen
+  const pages = ['about', 'content', 'work', 'contact'].map(id => document.getElementById(id)), links = pages.map(p => document.querySelector('header nav a[href="#' + p.id + '"]'));
+  const hdrH = () => document.querySelector('header').offsetHeight;
+  let marking = 0; const mark = () => { marking = 0; const line = hdrH() + (innerHeight - hdrH()) * .4, end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
+    let now = -1; pages.forEach((p, i) => { if (p.getBoundingClientRect().top <= line) now = i; }); if (end) now = pages.length - 1;
+    links.forEach((a, i) => i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+  addEventListener('scroll', () => { if (!marking) marking = requestAnimationFrame(mark); }, { passive:true }); addEventListener('resize', mark); mark();
+
+  // phones and tablets: a light snap. Only when scrolling has stopped just short of a page's top (or a touch past it)
+  // does it line up; anywhere else the page stays exactly where it was left
+  let touching = false, rest = 0; const settle = () => { clearTimeout(rest); rest = setTimeout(() => {
+    if (touching || !matchMedia('(max-width:900px), (pointer:coarse)').matches || document.querySelector('dialog[open]')) return;
+    for (const p of pages.slice(0, 3)) { const d = p.getBoundingClientRect().top - hdrH(); if (Math.abs(d) > 1 && d < 120 && d > -36) { scrollTo({ top:scrollY + d, behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); return; } } }, 130); };
+  addEventListener('scroll', settle, { passive:true });
+  addEventListener('touchstart', () => { touching = true; clearTimeout(rest); }, { passive:true });
+  ['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => { touching = e.touches.length > 0; if (!touching) settle(); }, { passive:true }));
 
   // looping animations only run while their section is on screen
   const idleIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle', !e.isIntersecting)));
