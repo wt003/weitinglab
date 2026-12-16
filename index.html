@@ -681,6 +681,29 @@ header nav a[aria-current]:not(.cv-btn) {color:#1f1f1d; border-bottom-color:#85C
 }
 @media (max-width:640px) {.pc-social > figure, .pc-kol > figure, .pc-three > figure {flex:0 0 240px !important;}
 }
+@media (max-width:760px) {.abt-e {display:grid !important; grid-template-columns:minmax(0,1fr) auto; column-gap:14px; align-items:baseline;}
+.abt-e .abt-t {grid-column:1 / -1; grid-row:1;}
+.abt-e .abt-s {grid-column:1; grid-row:2; margin-top:4px;}
+.abt-e .abt-d {grid-column:2; grid-row:2; margin-top:4px; white-space:nowrap;}
+.abt-row {padding:24px 0; gap:14px;}
+.abt-row:first-child {padding-top:8px;}
+.abt-tools {padding-bottom:0;}
+.abt-e + .abt-e {margin-top:20px;}
+.aa .abt-e .abt-s, .aa .abt-e .abt-d {margin-top:4px !important;}
+}
+@media (max-width:350px) {.aa .abt-e .abt-s, .aa .abt-e .abt-d {font-size:12.5px !important;}
+}
+@media (max-width:640px) {#work .list .item {margin-top:38px !important;}
+#work .list .item:first-child {margin-top:34px !important;}
+#work .list .item .row {grid-template-columns:minmax(0,1fr) 16px !important; column-gap:8px !important; row-gap:5px !important; padding:13px 14px 11px !important; align-items:center;}
+#work .row .n {display:none;}
+#work .row .t {grid-column:1; grid-row:1; font-size:15px; line-height:1.3; letter-spacing:0;}
+#work .row .c {grid-column:1; grid-row:2; font-size:12px; line-height:1.45;}
+#work .row .c b {font-size:13px; line-height:1.45; letter-spacing:-.01em;}
+#work .row .plus {grid-column:2; grid-row:1 / 3; font-size:19px; justify-self:end;}
+#work .item::before {height:24px; top:-22px; width:118px;}
+#work .item::after {top:-17px; font-size:11px;}
+}
 </style>
 </head>
 <body>
@@ -912,7 +935,7 @@ header nav a[aria-current]:not(.cv-btn) {color:#1f1f1d; border-bottom-color:#85C
     <!-- Made with AI -->
     <div class="item reveal" data-cat="video ai">
       <button class="row" aria-expanded="false">
-        <span class="n mono">03</span><span class="t">Made with AI: Fashion Film</span><span class="c mono"><b>Concept · Prompting · AI Video</b>personal · 2026</span><span class="k mono">AI video</span><span class="plus mono">+</span>
+        <span class="n mono">03</span><span class="t">Made with AI</span><span class="c mono"><b>Concept · Prompting · AI Video</b>personal · 2026</span><span class="k mono">AI video</span><span class="plus mono">+</span>
       </button>
       <div class="case"><div><div class="case-in pc">
         <section class="pc-part pc-ev">
